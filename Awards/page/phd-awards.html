@@ -1,0 +1,560 @@
+<title>PhD Award Shortlist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one reading column; deadline-led rows (date | award | money) that stack on phones */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #15202b;
+  --muted: #5a6675;
+  --line: #dbe1e8;
+  --accent: #0d6b66;
+  --accent-soft: #e2f1ef;
+  --ok: #1d7444;      --ok-soft: #e3f3e9;
+  --maybe: #8a5a00;   --maybe-soft: #fbf0d9;
+  --cond: #2357a8;    --cond-soft: #e5edf9;
+  --watch: #5f6b7a;   --watch-soft: #eceff3;
+  --soon: #b3342b;    --soon-soft: #fbe6e4;
+  --font-display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1319; --surface: #151c24; --ink: #e4e9ee; --muted: #9aa6b3; --line: #25303b;
+    --accent: #52c0b5; --accent-soft: #15302e;
+    --ok: #5cc68b; --ok-soft: #163023;
+    --maybe: #e2ab4c; --maybe-soft: #33270f;
+    --cond: #84aef0; --cond-soft: #18263d;
+    --watch: #9aa6b3; --watch-soft: #1f2731;
+    --soon: #f27d72; --soon-soft: #3a1c1a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1319; --surface: #151c24; --ink: #e4e9ee; --muted: #9aa6b3; --line: #25303b;
+  --accent: #52c0b5; --accent-soft: #15302e;
+  --ok: #5cc68b; --ok-soft: #163023;
+  --maybe: #e2ab4c; --maybe-soft: #33270f;
+  --cond: #84aef0; --cond-soft: #18263d;
+  --watch: #9aa6b3; --watch-soft: #1f2731;
+  --soon: #f27d72; --soon-soft: #3a1c1a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; font-weight: 600; }
+h3 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; }
+.mono { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--font-data); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* Header */
+header { padding-block: 2.5rem 1.5rem; display: grid; gap: 0.9rem; border-bottom: 1px solid var(--line); }
+.profile { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag { font-family: var(--font-data); font-size: 0.75rem; padding: 0.2rem 0.55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface); }
+.lede { max-width: 68ch; color: var(--muted); }
+.lede strong { color: var(--ink); font-weight: 600; }
+
+section { padding-block: 2.25rem 0.5rem; display: grid; gap: 1rem; }
+.section-head { display: grid; gap: 0.35rem; }
+.section-head p { color: var(--muted); max-width: 70ch; }
+
+/* Plan timeline */
+.plan { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.plan li { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 1.25rem; padding: 0.95rem 1.25rem; border-top: 1px solid var(--line); }
+.plan li:first-child { border-top: 0; }
+.plan li.now { background: var(--accent-soft); }
+.plan .when { font-family: var(--font-data); font-size: 0.84rem; font-weight: 500; font-variant-numeric: tabular-nums; display: grid; gap: 0.3rem; align-content: start; justify-items: start; }
+.plan li.now .when { color: var(--accent); }
+.plan .what { display: grid; gap: 0.3rem; min-width: 0; }
+.plan .what p { font-size: 0.92rem; color: var(--muted); max-width: 74ch; }
+.flag { font-family: var(--font-data); font-size: 0.66rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.12rem 0.45rem; border-radius: 4px; font-weight: 500; }
+.flag.now { color: var(--soon); background: var(--soon-soft); }
+.flag.decide { color: var(--maybe); background: var(--maybe-soft); }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip { font: inherit; font-size: 0.85rem; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.chip .n { font-family: var(--font-data); font-size: 0.75rem; opacity: 0.75; margin-left: 0.3rem; }
+
+/* Award rows */
+.rows { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.row { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr) 13rem; gap: 1.25rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.when-col { display: grid; gap: 0.3rem; align-content: start; }
+.date { font-family: var(--font-data); font-size: 0.85rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.main-col { display: grid; gap: 0.4rem; min-width: 0; }
+.name { font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; line-height: 1.3; }
+.name a { color: var(--ink); text-decoration-color: var(--line); }
+.name a:hover { text-decoration-color: var(--accent); }
+.meta { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.note { font-size: 0.92rem; color: var(--muted); max-width: 72ch; }
+.srcs { font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; }
+.srcs a { color: var(--muted); }
+.money-col { display: grid; gap: 0.35rem; align-content: start; }
+.value { font-family: var(--font-data); font-size: 0.86rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.how { font-size: 0.82rem; color: var(--muted); }
+
+.pill { font-family: var(--font-data); font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.14rem 0.5rem; border-radius: 4px; font-weight: 500; white-space: nowrap; }
+.s-eligible { color: var(--ok); background: var(--ok-soft); }
+.s-likely { color: var(--maybe); background: var(--maybe-soft); }
+.s-conditional { color: var(--cond); background: var(--cond-soft); }
+.s-watch { color: var(--watch); background: var(--watch-soft); }
+.grp { font-size: 0.78rem; color: var(--muted); }
+.est { font-family: var(--font-data); font-size: 0.68rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 4px; padding: 0.05rem 0.35rem; justify-self: start; }
+.countdown { font-family: var(--font-data); font-size: 0.72rem; color: var(--soon); background: var(--soon-soft); border-radius: 4px; padding: 0.1rem 0.4rem; justify-self: start; }
+.countdown.past { color: var(--muted); background: var(--watch-soft); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; font-size: 0.82rem; color: var(--muted); align-items: center; }
+.legend span { display: inline-flex; gap: 0.4rem; align-items: center; }
+
+/* Framing */
+.frame-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; }
+.frame { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; display: grid; gap: 0.5rem; align-content: start; }
+.frame ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; font-size: 0.92rem; }
+.frame p { font-size: 0.92rem; color: var(--muted); }
+.frame.key { border-color: var(--accent); background: var(--accent-soft); }
+
+/* Compact tables */
+.tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.65rem 0.9rem; border-top: 1px solid var(--line); }
+thead th { border-top: 0; font-family: var(--font-data); font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 500; background: var(--bg); }
+td.v { font-family: var(--font-data); font-size: 0.82rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td .sub { color: var(--muted); font-size: 0.85rem; }
+td.id a { font-family: var(--font-data); font-size: 0.75rem; color: var(--muted); }
+
+/* Checks */
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; counter-reset: c; }
+.checks li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.85rem 1rem 0.85rem 3rem; position: relative; font-size: 0.93rem; }
+.checks li::before { counter-increment: c; content: counter(c); position: absolute; left: 1rem; top: 0.85rem; font-family: var(--font-data); font-size: 0.8rem; color: var(--accent); font-weight: 500; }
+.checks strong { font-weight: 600; }
+.checks .ask { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 0.2rem; }
+
+/* Excluded */
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.75rem; }
+.ex { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1.1rem; display: grid; gap: 0.5rem; align-content: start; }
+.ex ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; font-size: 0.88rem; color: var(--muted); }
+.ex ul b { color: var(--ink); font-weight: 500; }
+
+footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); display: grid; gap: 0.4rem; max-width: 80ch; }
+
+@media (max-width: 760px) {
+  .plan li { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+  .plan .when { grid-auto-flow: column; justify-content: start; align-items: center; gap: 0.5rem; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .when-col { grid-auto-flow: column; justify-content: start; align-items: center; gap: 0.5rem; }
+  .money-col { grid-auto-flow: row; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chip { transition: background-color 120ms ease, color 120ms ease; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Checked and planned Nov 22, 2026 · Amounts in CAD unless marked US$</div>
+    <h1>PhD Award Shortlist</h1>
+    <div class="profile">
+      <span class="tag">International · study + work permit</span>
+      <span class="tag">PhD ECE, Waterloo · term 3.0</span>
+      <span class="tag">MSc Calgary 09/2023 – 12/2025</span>
+      <span class="tag">PPoPP '27 conditional · ApPLIED '26 · PODC '26 Best Paper</span>
+    </div>
+    <p class="lede" id="lede">Covers all <strong>340 doctoral entries</strong> in UWaterloo's Awards Directory, plus Engineering, ECE and GSA pages, federal and Ontario programs, Mitacs, and about 20 industry fellowships. Anything limited to citizens or permanent residents is excluded. Each row's link is its source page.</p>
+    <p class="lede"><strong>Focus: merit awards.</strong> Travel grants, industry-partnered projects, entrepreneurship programs and research-abroad awards are set aside; they're listed at the end with reasons.</p>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">Merit awards only</div>
+      <h2>Your plan</h2>
+      <p>Only the first two steps need anything from you before January, and neither is an application.</p>
+    </div>
+    <ol class="plan">
+      <li class="now">
+        <div class="when">End of November<span class="flag now">Now</span></div>
+        <div class="what">
+          <h3>PPoPP final decision, then a heads-up to Golab</h3>
+          <p>Once PPoPP is final, email Golab asking him to nominate you in his section of your Fall term activity report (TAR). He's presenting the paper at PPoPP; it counts the same on every application.</p>
+        </div>
+      </li>
+      <li class="now">
+        <div class="when">Fall TAR deadline<span class="flag now">Now</span></div>
+        <div class="what">
+          <h3>Submit your Fall 2026 TAR → TAR Award + PS752 ($1,700)</h3>
+          <p>List PPoPP as accepted, ApPLIED, the 98 in CS 798 and the DISC reviewing. Submit by the date in ECE's TAR email even if grades aren't posted: the committee checks your average itself when it reviews in Winter. Then reply to Golab's nomination in writing. PS752 is picked only from Fall TARs.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">By mid-December<span class="flag decide">Decide</span></div>
+        <div class="what">
+          <h3>OGS, and optionally Mackenzie King</h3>
+          <p>If yes, ask three referees before the holidays (Golab, Woelfel, one more) and draft one research statement over the break. That statement is also the core of CGRS D next September. Mackenzie King is a long shot (one award nationally), so drop it if time is tight.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Jan 14 → Feb 1, 2027</div>
+        <div class="what">
+          <h3>OGS intent form, then applications</h3>
+          <p>Applications go to the ECE grad coordinator by Feb 1. Mackenzie King adds Sheet A, a 600-word Sheet B, all transcripts including Sharif, and 3 letters.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Winter + Spring 2027</div>
+        <div class="what">
+          <h3>Same TAR routine every term</h3>
+          <p>Nomination plus written reply each term; up to 4 TAR Awards over the PhD. In February, ask ECE who runs UW's Google PhD Fellowship nomination (around April). Keith Hipel ($1,500, judged partly on papers) opens in Spring.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Jul – Sep 2027</div>
+        <div class="what">
+          <h3>CGRS D, the main target</h3>
+          <p>$40,000/yr for 3 years. Reuse the OGS statement. A second PhD paper submitted or accepted by summer would help most. UW's internal deadline was Sep 22 this year; you get a second try in 2028.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Fall 2027</div>
+        <div class="what">
+          <h3>Ohi nomination and industry fellowships</h3>
+          <p>Ask Golab to nominate you for the Ohi award. Apply to NVIDIA (~Oct), MongoDB (~Oct 30) and Jane Street (~Nov 13). These are merit fellowships, not company projects; check each one's terms on outside employment first.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">Sorted by next deadline</div>
+      <h2>Merit awards to apply for or be nominated for</h2>
+      <p>Dates marked <span class="est">est.</span> are inferred from last year's cycle. Countdowns appear only for confirmed dates.</p>
+    </div>
+    <div class="legend">
+      <span><span class="pill s-eligible">Eligible</span> meets every stated criterion</span>
+      <span><span class="pill s-likely">Likely</span> one point unverified</span>
+      <span><span class="pill s-watch">Watch</span> no call open</span>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by source" id="filters"></div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">Positioning</div>
+      <h2>How to present your record</h2>
+      <p>Most of these applications ask about your record and your plans in separate sections. Where each item goes matters more than how many you list.</p>
+    </div>
+    <div class="frame-grid">
+      <div class="frame key">
+        <h3>Lead with PhD work</h3>
+        <ul>
+          <li><b>PPoPP 2027</b>, first author, 17% acceptance. Say “conditionally accepted” until the final notice, then “accepted”. It will be final before your Fall TAR and the Feb 1 deadlines.</li>
+          <li><b>ApPLIED 2026</b> with your PhD supervisor: PhD-stage output in your first two terms.</li>
+          <li><b>98/100 in CS 798</b>, plus the RTM/NUMA multicore project as hands-on systems evidence.</li>
+          <li><b>DISC 2026 external reviewer</b>: the community already treats you as a peer reviewer.</li>
+        </ul>
+      </div>
+      <div class="frame">
+        <h3>Cite PODC as track record</h3>
+        <p>Label the Best Paper Award as MSc work at Calgary; committees check dates. Then add one sentence linking wait-free locks (MSc) to crash-recoverable synchronization on persistent memory (PhD). That makes the award read as the start of your current research line rather than a separate topic.</p>
+        <p>Best places: the record sections of OGS and CGRS D, Mackenzie King Sheet A, and the Google nomination.</p>
+      </div>
+      <div class="frame">
+        <h3>Leadership and industry</h3>
+        <p>ArcTrade (production APIs, the security module, helping design hiring and onboarding), Head TA at Calgary and Sharif, and supervising five interns at AI Lida.</p>
+        <p>Use these for Mackenzie King Sheet B, the Ohi nomination and CGRS D.</p>
+      </div>
+      <div class="frame">
+        <h3>Industry fellowships</h3>
+        <p>Pitch the systems side: lock-free and recoverable data structures, persistent memory, multicore benchmarking. That matches NVIDIA's “parallel programming systems and algorithms” and MongoDB's “consensus and transaction commit”.</p>
+        <p>These are merit awards: they fund your own PhD research, with no project for the company.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">No application</div>
+      <h2>Awarded automatically or by the department</h2>
+      <p>Departments and the Faculty pick these, usually in Fall or Winter. You don't apply, but it helps if Golab and the ECE grad office know your record.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Award</th><th>Value</th><th>Notes</th><th>Directory ID</th></tr></thead>
+        <tbody id="auto"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">Unresolved</div>
+      <h2>Checks to make</h2>
+      <p>Contacts: <span class="mono">ece.gradfunding@uwaterloo.ca</span> (ECE) and <span class="mono">gspa-awards@uwaterloo.ca</span> (Graduate Studies).</p>
+    </div>
+    <ol class="checks">
+      <li><strong>Fall TAR deadline.</strong> ECE's awards page doesn't give it; use the date in the TAR email. Missing it loses this term's TAR Award and this year's PS752.</li>
+      <li><strong>Google PhD Fellowship route for ECE.</strong> Last cycle Computer Science ran UW's internal nomination (deadline Apr 10, 2026).<span class="ask">Ask whether ECE students enter the same competition, and its 2027 date.</span></li>
+      <li><strong>IDSA on your account.</strong> $5,100/term is automatic unless you were admitted as self-funded. Confirm it's on your term statement.</li>
+      <li><strong>Madter ($25,000) and Ontario Trillium.</strong> Madter's wording suggests incoming students; Trillium is chosen at admission.<span class="ask">Ask ECE whether continuing PhD students are considered for Madter, and whether you were nominated for Trillium in January.</span></li>
+      <li><strong>Ripple Graduate Fellowship.</strong> ECE's page still lists it, without a link. It isn't in the Awards Directory and the last cycle found was 2019–20. Historically it covered distributed systems and consensus.<span class="ask">Ask ECE whether it still runs.</span></li>
+      <li><strong>Outside employment and industry fellowships.</strong> Before applying in fall 2027, read each fellowship's terms on outside work, since you'll still be at ArcTrade.</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">Not yet</div>
+      <h2>Later in the PhD</h2>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Award</th><th>Value</th><th>When it applies</th></tr></thead>
+        <tbody>
+          <tr><td>Doctoral Thesis Completion Award</td><td class="v">≤ $5,000</td><td>Final 2 terms, in program extension, if minimum funding has ended</td></tr>
+          <tr><td>ACM Doctoral Dissertation Award</td><td class="v">US$20,000</td><td>After the thesis; GSPA collects nominations</td></tr>
+          <tr><td>CAGS/ProQuest Distinguished Dissertation</td><td class="v">$1,500 + travel</td><td>The year after the thesis is accepted; Faculty asks each January</td></tr>
+          <tr><td>Alumni Gold Medal · Governor General's Gold Medal</td><td class="v">Medal</td><td>At graduation; 80% average, judged on publications</td></tr>
+          <tr><td>Amit &amp; Meena Chakma Teaching Award</td><td class="v">≈ $1,000</td><td>Only after a formal teaching role at UW (next nominations Feb 5, 2027)</td></tr>
+          <tr><td>Certificate in University Teaching Award</td><td class="v">$1,000</td><td>After completing the CUT program</td></tr>
+          <tr><td>CRTAS Research Travel Supplement</td><td class="v">$9,000</td><td>Only while holding a CGRS D</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">Check yourself</div>
+      <h2>Restricted by need, circumstance or identity</h2>
+      <p>Listed without assumptions. Each has a condition only you can judge.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Award</th><th>Value</th><th>Restriction</th><th>Next date</th></tr></thead>
+        <tbody>
+          <tr><td>Graduate Student Contingency Bursary<div class="sub">+ Buitrago Contingency Bursary in Engineering (auto-considered)</div></td><td class="v">Varies; Buitrago ≤ $5,000</td><td>International students; financial shortfall from extenuating circumstances since admission; normally term 4.0+</td><td class="v">Jan 15, 2027</td></tr>
+          <tr><td>Global Emergency Student Relief Fund</td><td class="v">Varies</td><td>Studies affected by conflict, war, political change or disaster, plus a financial shortfall</td><td class="v">Not accepting now</td></tr>
+          <tr><td>Ontario–Ukraine Solidarity Scholarship</td><td class="v">4 per year</td><td>Directly or indirectly affected by the Ukrainian conflict “or other conflicts”</td><td class="v">TBA (last: Jan 15)</td></tr>
+          <tr><td>Medical Leave Award · Parental Leave Bursary · Daycare Bursary · Emergency Loan</td><td class="v">≤ $5,000 / ≤ $8,000 / varies / loan</td><td>The specific circumstance</td><td class="v">As needed</td></tr>
+          <tr><td>Haitham Kamil Graduate Award</td><td class="v">$2,000</td><td>Contributions to the Iraqi community</td><td class="v">Feb 15, 2027</td></tr>
+          <tr><td>Tikkun Olam Award</td><td class="v">$2,000</td><td>Contributions to Jewish culture and community</td><td class="v">Nov 15</td></tr>
+          <tr><td>Women: GM Canada Innovators · Inch · SWAAC Merit &amp; EDI · Abundance · BMO Founder · P.E.O. International Peace</td><td class="v">$4,000 – $25,000</td><td>Women; GM also needs an automotive (WatCar) supervisor; Inch needs clean-energy research and need; Abundance/BMO need a Velocity venture</td><td class="v">P.E.O. Dec 15 · GM Aug 31</td></tr>
+          <tr><td>Black Graduate Students EDI-R · GSA Black &amp; Indigenous · Raithby · Ogimaa · Refugee awards</td><td class="v">up to $5,000/term</td><td>Black, Indigenous or refugee identity</td><td class="v">Jan 15 · Feb 1 · Apr 1 · Jun 2</td></tr>
+          <tr><td>Dean of Engineering Doctoral Perseverance Award</td><td class="v">$1,000</td><td>Overcoming personal or systemic barriers; after comprehensive exam</td><td class="v">Oct 1</td></tr>
+          <tr><td>Iran-linked awards elsewhere (Toronto, Alberta PS752, Dalhousie, Saskatchewan, UVic)</td><td class="v">up to $20,000</td><td>Can only be held at those universities, so not usable at Waterloo</td><td class="v">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">Ruled out</div>
+      <h2>Excluded and why</h2>
+    </div>
+    <div class="ex-grid">
+      <div class="ex">
+        <h3>Set aside by you (Nov 22)</h3>
+        <ul>
+          <li><b>GSRDA · SIGHPC and SIGPLAN PAC travel grants</b>: Golab is presenting PPoPP</li>
+          <li><b>ARC → Norman Esch Entrepreneurial PhD Award · Entrepreneurial PhD Fellowship</b>: entrepreneurship track</li>
+          <li><b>David Johnston International Experience Award · Mitacs Globalink</b>: need a research stay abroad</li>
+          <li><b>Mitacs Accelerate · TICAN placements</b>: industry-partnered projects; you already work in industry</li>
+          <li><b>Pearl Sullivan Ideas Clinic pitch award</b>: a teaching-activity competition, not a merit award</li>
+          <li><b>Sofyan Taya scholarship</b>: needs humanitarian work; TA work and mentoring don't count</li>
+        </ul>
+      </div>
+      <div class="ex">
+        <h3>Federal and Ontario</h3>
+        <ul>
+          <li><b>NSERC CGS D / PGS D</b>: archived, and citizen/PR only</li>
+          <li><b>Vanier</b>: ended; folded into CGRS D, which is open to you</li>
+          <li><b>QEII-GSST</b>: domestic students only</li>
+          <li><b>Ontario Trillium</b>: chosen at admission (see checks)</li>
+          <li><b>Trudeau Foundation</b>: humanities and social sciences only</li>
+          <li><b>Mitacs Accelerate Entrepreneur</b>: needs your own incorporated startup</li>
+          <li><b>Mitacs BSI with ArcTrade</b>: not allowed for current employees (fine with another company)</li>
+        </ul>
+      </div>
+      <div class="ex">
+        <h3>Industry</h3>
+        <ul>
+          <li><b>Meta</b>: not accepting applications</li>
+          <li><b>IBM</b>: paused for 2026–27; new program expected Q1 2027</li>
+          <li><b>Two Sigma · Citadel GQS · Intel · Amazon</b>: US universities only</li>
+          <li><b>Apple · Bloomberg · RBC Borealis</b>: AI/ML only</li>
+          <li><b>HRT · Oracle · Samsung · Snowflake · Databricks</b>: no funded PhD fellowship</li>
+          <li><b>NSF travel at PPoPP</b>: US-enrolled students only</li>
+        </ul>
+      </div>
+      <div class="ex">
+        <h3>UW Awards Directory</h3>
+        <ul>
+          <li><b>53 entries</b> limited to citizens/PRs (e.g. Mumford, Conroy, Howe, Stantec Alumni)</li>
+          <li><b>Entrance-only</b>: Brace, Yang, Wulkan, Engineering Dean's Entrance, international entrance awards</li>
+          <li><b>Prior institution</b>: Carl Pollock (UW undergrads), Ahuja international awards (IIT/NIT grads)</li>
+          <li><b>Topic mismatch</b>: quantum/IQC, water, transportation, microelectronics, electromagnetics, robotics, life sciences, Layer 6 and AI Institute awards</li>
+          <li><b>~190 other-faculty entries</b>, incl. Math/CS-only Cheriton, Tutte and the Waterloo Apple PhD Fellowship</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Sources.</b> UW <a href="https://uwaterloo.ca/awards-directory/">Awards Directory</a> (Quest guest search, Graduate + Doctoral, all 340 entries read), GSPA, Faculty of Engineering, ECE and GSA-UW pages, NSERC, Mitacs, the Mackenzie King trust and each company's fellowship page, all fetched Nov 22, 2026. Directory IDs open the award's record.</p>
+    <p>Small competitions not listed above: GRADflix (up to $750) and the AI &amp; Data Science Challenge ($250–$1,000), both judged events.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var Q = "https://quest.pecs.uwaterloo.ca/psc/PB/ACADEMIC/SA/c/G_PUBLIC_FRAME.G_PUB_SS_SEARCH_FL.GBL?&G3SEARCHGRP=FA_AWD_MANAGEMENT&G3FORM_TYPE=FA_AWD_DIR&G3FORM_CONDITION=Default&G3FORM_TASK=ADD&UW_AWARD_ID=";
+  var GROUPS = { eng: "Engineering & ECE", gov: "Government & foundations", industry: "Industry" };
+  var STATUS = { eligible: "Eligible", likely: "Likely", conditional: "Conditional", watch: "Watch" };
+
+  var AWARDS = [
+    { n: "Term Activity Report (TAR) Award", g: "eng", s: "eligible", v: "Not stated; up to 4 per PhD", d: "Fall 2026 TAR deadline", due: "2026-12-15", est: true, how: "No application; Golab nominates you in your TAR",
+      note: "ECE reviews each term's TARs the following term, so Fall is judged in Winter 2027, and checks grades itself (80% overall, no INC or DNW). You need a submitted TAR with a satisfactory evaluation. Preference goes to students Golab nominates who reply in writing. Submit by the date in ECE's TAR email; don't hold it for grades.",
+      src: [["ECE TAR awards", "https://uwaterloo.ca/electrical-computer-engineering/faculty-engineering-foe-term-activity-report-tar-awards"]] },
+    { n: "Iranian Student Memorial Engineering Graduate Scholarship (PS752)", g: "eng", s: "eligible", v: "$1,700, once", d: "Fall 2026 TAR → Winter selection", due: "2026-12-16", est: true, how: "No application; ECE nominates its top two from Fall TARs",
+      note: "Open to any full-time international Engineering PhD student, not only Iranian nationals. 80% cumulative average. Picked only from Fall TARs, so missing this one means waiting until Fall 2027. Stacks with minimum funding and major awards.",
+      q: "202601299" },
+    { n: "Ontario Graduate Scholarship (OGS), international", g: "gov", s: "eligible", v: "$15,000 + PGS; Engineering guides PhD holders to $40,000", d: "Intent Jan 14 · Apply Feb 1, 2027", due: "2027-01-14", how: "Apply; ECE ranks → Engineering top 3 → UW picks ~5",
+      note: "Decide by mid-December so referees can be asked before the holidays. About 5 international OGS across all of UW in 2026–27. Needs A-/80% in each of your last two completed years (grades through Aug 31, 2026, so CS 798 counts and Fall 2026 grades don't). Winning also unlocks QNX, the Madter OGS match and the Biman preference.",
+      src: [["UW OGS page", "https://uwaterloo.ca/current-graduate-students/current-students/awards-and-funding/OGS-QEII"], ["Timeline", "https://uwaterloo.ca/current-graduate-students/current-students/awards-and-funding/OGS-QEII-timeline"]] },
+    { n: "Mackenzie King Open Scholarship", g: "gov", s: "eligible", v: "≈ $13,000, one year", d: "Feb 1, 2027", due: "2027-02-01", how: "Optional · to ECE grad coordinator; UW nominates up to 2",
+      note: "Optional and a long shot: one award nationally. Open to graduates of any Canadian university with no citizenship rule, so your Calgary MSc qualifies. Form, Sheet A (achievements), Sheet B (600-word statement), all transcripts, 3 letters.",
+      q: "202601349", src: [["Criteria", "https://mkingscholarships.ca/home-page/criteria/"], ["How to apply", "https://mkingscholarships.ca/home-page/how-to-apply/"]] },
+    { n: "Google PhD Fellowship", g: "industry", s: "likely", v: "Up to US$85,000/yr, 2 years", d: "UW internal ~Apr 2027", due: "2027-04-10", est: true, how: "University nomination, ≤ 4 per university",
+      note: "A merit fellowship: it funds your own PhD research, with no project for Google. Last cycle UW ran the nomination through Computer Science; ask ECE in February which route applies to you. Coursework must be finished by the award year. Areas include systems and distributed systems, algorithms, architecture, PL.",
+      src: [["Google", "https://research.google/programs-and-events/phd-fellowship/"]] },
+    { n: "Keith William Hipel Engineering Graduate Scholarship", g: "eng", s: "likely", v: "$1,500", d: "Spring 2027", due: "2027-05-15", est: true, how: "Apply (Engineering form, not yet posted)",
+      note: "Full-time Engineering PhD, 80%, judged partly on high-quality journal and conference papers. Preference for systems-thinking or environmental research.",
+      q: "202601332" },
+    { n: "Robert Bowerman Engineering Graduate Scholarship", g: "eng", s: "likely", v: "$1,500", d: "Fall 2027", due: "2027-09-15", est: true, how: "Apply to Engineering Graduate Studies Office",
+      note: "Needs a demonstrated interest in optimization for engineering problems, which is a stretch for your topic. Grades, up to 2 letters, research abstract.",
+      q: "202601440" },
+    { n: "Jim & Diane Ohi Memorial Award", g: "eng", s: "likely", v: "Varies", d: "Fall 2027 selection", due: "2027-09-20", est: true, how: "Nomination to ECE Associate Chair, Graduate Studies",
+      note: "Leadership plus high academic achievement. Your Head TA roles, ArcTrade hiring work and intern supervision are the leadership evidence. Ask Golab to nominate you.",
+      q: "202601321" },
+    { n: "Canada Graduate Research Scholarship – Doctoral (CGRS D)", g: "gov", s: "eligible", v: "$40,000/yr × 3 + PGS up to $10,000", d: "UW internal ~Sep 2027 (2026: Sep 22)", due: "2027-09-22", est: true, how: "Through UW; ECE ranks, UW endorses within quota",
+      note: "The biggest award open to you. Replaces Vanier and NSERC CGS D; up to 15% goes to international students. ≤ 36 months in the doctoral program by Dec 31 of the application year: you'd be at 24 in 2027 and 36 in 2028, so two attempts. Can't hold with OGS. UW Engineering's page wrongly says citizen/PR only; NSERC's page is authoritative. Reuse your OGS statement.",
+      src: [["NSERC", "https://nserc.canada.ca/en/funding-opportunity/canada-graduate-research-scholarship-doctoral-program"], ["UW page", "https://uwaterloo.ca/current-graduate-students/awards-and-funding/canada-graduate-research-scholarship-doctoral"]] },
+    { n: "NVIDIA Graduate Fellowship", g: "industry", s: "eligible", v: "Up to US$60,000, one year", d: "~Sep 30 – Oct 30, 2027", due: "2027-10-01", est: true, how: "Direct; 2–3 letters incl. advisor",
+      note: "The 2027–28 cycle closed Oct 30, 2026. Requires finishing PhD year 1 and an in-person NVIDIA summer internship before the award year (Canada is a listed location). Areas include parallel programming systems and algorithms.",
+      src: [["NVIDIA", "https://research.nvidia.com/graduate-fellowships"]] },
+    { n: "Qualcomm Innovation Fellowship", g: "industry", s: "likely", v: "US$50,000 per student (team of two)", d: "~Oct 2027", due: "2027-10-19", est: true, how: "Two PhD students apply as a team",
+      note: "UW is on the 2027 school list, which changes yearly. Needs a PhD teammate at a listed school. Topic areas couldn't be retrieved.",
+      src: [["2027 rules", "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/QIF-2027-official-rules-US-CANADA.pdf"]] },
+    { n: "MongoDB PhD Fellowship", g: "industry", s: "eligible", v: "Up to US$30,000", d: "~Oct 30, 2027", due: "2027-10-30", est: true, how: "Direct; advisor letter, possible interview",
+      note: "Open worldwide. Areas include distributed systems: consensus, transaction commit, distributed query processing. The 2027 cycle closed Oct 30, 2026.",
+      src: [["MongoDB", "https://mongodb.com/academia/phd-fellowship"]] },
+    { n: "Jane Street Graduate Research Fellowship", g: "industry", s: "eligible", v: "Tuition + US$50,000 stipend", d: "~Nov 13, 2027", due: "2027-11-13", est: true, how: "Direct; faculty may also nominate",
+      note: "The 2027 cycle closed Nov 13, 2026. Open to all EECS areas at Canadian universities; international students encouraged. Needs ≥ 1 year left in the program.",
+      src: [["Jane Street", "https://www.janestreet.com/join-jane-street/programs-and-events/graduate-research-fellowship/"]] },
+    { n: "Microsoft Research Fellowship", g: "industry", s: "watch", v: "US$47,000, one-time", d: "No 2027 call yet", due: "9999-01-01", how: "Direct application",
+      note: "Last call ran Nov 4 – Dec 16, 2025, so a 2027 call may appear soon. The 2026 research challenges were almost all AI.",
+      src: [["Microsoft", "https://www.microsoft.com/en-us/research/academic-program/microsoft-research-fellowship/"]] },
+    { n: "IBM PhD Fellowship", g: "industry", s: "watch", v: "Up to US$40,000 (US)", d: "New program expected Q1 2027", due: "9999-01-02", how: "Faculty nomination by invitation",
+      note: "Paused for 2026–27. Check what replaces it in early 2027.",
+      src: [["IBM", "https://research.ibm.com/university/awards/fellowships.html"]] }
+  ];
+
+  var AUTO = [
+    ["International Doctoral Student Award (IDSA)", "$5,100/term", "Through term 9 for a PhD admitted with a master's. Not paid if you were admitted self-funded.", "202601293"],
+    ["Richard & Elizabeth Madter Graduate Award in ECE", "$25,000", "Two a year, partly supervisor-funded. Wording suggests incoming students; worth asking.", "202601436"],
+    ["Ontario Graduate Fellowships", "≤ $4,000/term", "Associate Dean selects in Fall; may rotate between departments. Study-permit holders explicitly eligible.", "202601385"],
+    ["ORDCF Bell Scholarship", "= PhD minimum GRS/term", "Up to 3 per term in ECE; 80%. Preference for communications research.", "202601389"],
+    ["Aapoolcoyuz Biman Memorial Graduate Scholarship", "≤ $5,000", "ECE; preference for OGS holders, otherwise a $5,000 enhancement to another student.", "202601116"],
+    ["Jon W. Mark Graduate Scholarship in Communication", "$3,000", "ECE; preference for communications research.", "202601326"],
+    ["UW Senate Graduate Scholarship", "≤ $2,000", "Fall; for students without a major external award.", "202601490"],
+    ["Catherine & Feridun Hamdullahpur Graduate Scholarship", "$2,000", "Winter; rotates between faculties and between master's and doctoral years.", "202601161"],
+    ["Xuemin Shen Graduate Scholarship in Telecommunication", "≥ $1,500", "ECE; 80%; preference for telecom research.", "202601525"],
+    ["University of Waterloo Graduate Scholarship", "≥ $1,000/term", "Up to 3 terms from the department's allocation; 80%.", "202601488"],
+    ["Graduate Studies Fund Scholarship", "Varies", "Goes to applicants for donor awards when those run out.", "202601498"],
+    ["Barakat & Soliman Graduate Scholarship in Engineering", "$10,000", "First-year international students, chosen from admission applications; likely already decided for you.", "202601374"],
+    ["OGS-linked: President's Graduate Scholarship, QNX, Madter OGS match, Downey, UW Alumni @ Microsoft, 50th Anniversary", "Up to $5,000 each", "Only if you win OGS. Most of these just cover UW's one-third share rather than adding money.", "202601409"]
+  ];
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  function countdown(a) {
+    if (a.est || a.due.indexOf("9999") === 0) return "";
+    var parts = a.due.split("-");
+    var d = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    var days = Math.round((d - today) / 86400000);
+    if (days < 0) return '<span class="countdown past">passed</span>';
+    if (days > 60) return "";
+    return '<span class="countdown">' + (days === 0 ? "today" : "in " + days + (days === 1 ? " day" : " days")) + "</span>";
+  }
+
+  var sorted = AWARDS.slice().sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; });
+  var current = "all";
+  try { var saved = localStorage.getItem("award-filter"); if (saved && (saved === "all" || GROUPS[saved])) current = saved; } catch (e) {}
+
+  function renderRows() {
+    var html = sorted.filter(function (a) { return current === "all" || a.g === current; }).map(function (a) {
+      var primary = a.src && a.src[0] ? a.src[0][1] : (a.q ? Q + a.q : null);
+      var links = (a.src || []).map(function (s) { return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + " ↗</a>"; });
+      if (a.q) links.push('<a href="' + Q + a.q + '" target="_blank" rel="noopener">Directory ' + a.q + " ↗</a>");
+      return '<div class="row">' +
+        '<div class="when-col"><div class="date">' + esc(a.d) + "</div>" + (a.est ? '<span class="est">est.</span>' : "") + countdown(a) + "</div>" +
+        '<div class="main-col"><div class="name">' + (primary ? '<a href="' + esc(primary) + '" target="_blank" rel="noopener">' + esc(a.n) + "</a>" : esc(a.n)) + "</div>" +
+          '<div class="meta"><span class="pill s-' + a.s + '">' + STATUS[a.s] + '</span><span class="grp">' + GROUPS[a.g] + "</span></div>" +
+          '<p class="note">' + esc(a.note) + "</p>" +
+          (links.length ? '<div class="srcs">' + links.join("") + "</div>" : "") + "</div>" +
+        '<div class="money-col"><div class="value">' + esc(a.v) + '</div><div class="how">' + esc(a.how) + "</div></div>" +
+        "</div>";
+    }).join("");
+    document.getElementById("rows").innerHTML = html;
+  }
+
+  function renderFilters() {
+    var counts = { all: AWARDS.length };
+    AWARDS.forEach(function (a) { counts[a.g] = (counts[a.g] || 0) + 1; });
+    var keys = ["all"].concat(Object.keys(GROUPS));
+    document.getElementById("filters").innerHTML = keys.map(function (k) {
+      return '<button type="button" class="chip" id="f-' + k + '" data-k="' + k + '" aria-pressed="' + (k === current) + '">' +
+        (k === "all" ? "All" : GROUPS[k]) + '<span class="n">' + (counts[k] || 0) + "</span></button>";
+    }).join("");
+  }
+
+  document.getElementById("filters").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-k]");
+    if (!b) return;
+    current = b.getAttribute("data-k");
+    try { localStorage.setItem("award-filter", current); } catch (err) {}
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    renderRows();
+  });
+
+  document.getElementById("auto").innerHTML = AUTO.map(function (r) {
+    return "<tr><td>" + esc(r[0]) + '</td><td class="v">' + esc(r[1]) + '</td><td class="sub">' + esc(r[2]) + '</td><td class="id"><a href="' + Q + r[3] + '" target="_blank" rel="noopener">' + r[3] + "</a></td></tr>";
+  }).join("");
+
+  renderFilters();
+  renderRows();
+})();
+</script>

@@ -7,7 +7,7 @@
 - The link doesn't expire. It stops working only if the page is deleted.
 - Other ways to find it: `/artifacts` in Claude Code, or claude.ai/code/artifacts.
 
-Snapshot: everything here was checked against live pages on **Nov 22, 2026**. Dates marked *est.* come from the previous cycle, so re-check the live page before each deadline.
+Snapshot: everything here was checked against live pages on **Nov 22, 2026**. PPoPP status updated **Nov 28, 2026** (accepted). Dates marked *est.* come from the previous cycle, so re-check the live page before each deadline.
 
 ---
 
@@ -33,7 +33,7 @@ This folder lives in the kahbod.org repo but is **private and not part of the we
 - PhD ECE at Waterloo since Jan 2026 (Fall 2026 = term 3), supervisor Wojciech Golab.
 - MSc CS, Calgary, Sep 2023 – Dec 2025.
 - Can't travel to the US.
-- Record: PPoPP 2027 (conditionally accepted, first author, 17% acceptance), ApPLIED 2026 with Golab, PODC 2026 Best Paper (MSc work), 98 in CS 798, DISC 2026 external reviewer. Working part-time at ArcTrade.
+- Record: PPoPP 2027 (accepted, first author, 17% acceptance), ApPLIED 2026 with Golab, PODC 2026 Best Paper (MSc work), 98 in CS 798, DISC 2026 external reviewer. Working part-time at ArcTrade.
 
 ---
 
@@ -41,7 +41,7 @@ This folder lives in the kahbod.org repo but is **private and not part of the we
 
 | When | Step |
 |---|---|
-| **End of Nov 2026** | PPoPP final decision. Then email Golab asking him to nominate you in his section of your Fall term activity report (TAR). |
+| **End of Nov 2026** | PPoPP is accepted (final decision in November). Now email Golab asking him to nominate you in his section of your Fall term activity report (TAR). |
 | **Fall TAR deadline** (date in ECE's TAR email) | Submit the TAR. List PPoPP as accepted, ApPLIED, the 98 in CS 798 and the DISC reviewing. Don't wait for grades: the committee checks them itself. Then reply to Golab's nomination in writing. This feeds the **TAR Award** and the **PS752 Iranian Student Memorial scholarship ($1,700)**. |
 | **By mid-Dec 2026** | *Decide:* OGS, and optionally Mackenzie King. If yes, ask 3 referees before the holidays (Golab, Woelfel, one more) and draft one research statement over the break. |
 | **Jan 14 → Feb 1, 2027** | OGS intent form (Jan 14), then OGS and Mackenzie King applications to the ECE grad coordinator (Feb 1). |

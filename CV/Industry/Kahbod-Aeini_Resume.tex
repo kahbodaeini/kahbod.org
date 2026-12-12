@@ -49,8 +49,8 @@ full-time PhD and a production engineering role in parallel, and has shaped hiri
 %	SKILLS
 %----------------------------------------------------------------------------------------
 \begin{rSection}{Technical Skills}
-\textbf{Languages}: C\#, SQL, GraphQL, Python, C/C++, Java, R, Haskell, Prolog \\
-\textbf{APIs \& Backend}: GraphQL schema \& resolver design, REST API design, .NET / ASP.NET Core, Entity Framework, Django, EDI integrations, Docker, Git, Linux / NixOS \\
+\textbf{Languages}: C\#, SQL, GraphQL, TypeScript, Python, C/C++, Java, R, Haskell, Prolog \\
+\textbf{APIs \& Backend}: GraphQL schema \& resolver design, REST API design, .NET / ASP.NET Core, Entity Framework, Django, EDI \& AS2 integrations, AWS, Docker, Git, Linux / NixOS \\
 \textbf{Security}: authentication \& authorization, role- and permission-based access control, encryption \& secure data exchange, secure API design \\
 \textbf{Databases \& Data}: Microsoft SQL Server, PostgreSQL, MySQL, MongoDB, complex SQL \& query optimization, schema design, ETL pipeline design, Pandas, NumPy \\
 \textbf{Concurrency \& Systems}: multicore \& NUMA programming, Intel RTM / transactional memory, OpenMP, atomic primitives (CAS), lock-free \& wait-free data structures, epoch-based memory reclamation, \texttt{perf} profiling \\
@@ -65,12 +65,19 @@ full-time PhD and a production engineering role in parallel, and has shaped hiri
 {\bf Software Engineer} \hfill {Dec 2025 -- Present} \\
 {\em ArcTrade (part-time, alongside PhD)}
 \begin{rItems}
-  \item Design and build GraphQL and REST APIs for ArcTrade's retail energy operating system (Retail eOS), used by retail electricity providers in North American markets.
-  \item Core contributor to the platform's security module: authentication, authorization, and permission-based access control governing which users and partners may read or act on sensitive market and financial data.
-  \item Write and optimize substantial SQL against the platform's relational data model, backing API resolvers and reporting paths with correct, performant queries.
-  \item Implement secure, automated electronic data interchange (EDI) with external trading partners, enabling encrypted and verifiable exchange of business transactions.
-  \item Contribute to components supporting energy trading and risk management (ETRM), pricing, billing, and settlement workflows, where correctness of financial calculations is non-negotiable.
-  \item Helped design the team's hiring and onboarding process for new engineers.
+% \item Design and build GraphQL and REST APIs for ArcTrade's retail energy operating system (Retail eOS), used by retail electricity providers in North American markets.
+% \item Core contributor to the platform's security module: authentication, authorization, and permission-based access control governing which users and partners may read or act on sensitive market and financial data.
+% \item Write and optimize substantial SQL against the platform's relational data model, backing API resolvers and reporting paths with correct, performant queries.
+% \item Implement secure, automated electronic data interchange (EDI) with external trading partners, enabling encrypted and verifiable exchange of business transactions.
+% \item Contribute to components supporting energy trading and risk management (ETRM), pricing, billing, and settlement workflows, where correctness of financial calculations is non-negotiable.
+% \item Helped design the team's hiring and onboarding process for new engineers.
+  \item Primary engineer on a new customer-facing portal for ArcTrade's retail energy platform, working across the full stack (backend, GraphQL APIs and UI); took it from design to user acceptance testing with the first enterprise client.
+  \item Work directly with enterprise clients to gather their requirements, turn them into features, and resolve the issues they raise.
+  \item Built the portal's authentication and access-control system.
+  \item Implemented a secure B2B communication protocol (AS2) in C\# from scratch for encrypted, signed data exchange with trading partners.
+  \item Contributed to migrating core platform services toward a decoupled, event-driven architecture on AWS.
+% \item Delivered billing features: invoice and payment APIs, payment reporting, EDI 820 remittance processing, tax exemption and true-ups.
+  \item Wrote a hiring and onboarding proposal that the company adopted as a dedicated initiative.
 % \item Work with cross-functional teams to design scalable, reliable software for the operational and financial complexity of the energy sector.
 \end{rItems}
 
